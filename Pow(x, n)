@@ -1,0 +1,26 @@
+import java.math.BigDecimal;
+import java.math.MathContext;
+return Math.pow(x,n);
+class Solution {
+    public double myPow(double x, int n) {
+        MathContext mc= MathContext.DECIMAL128;
+        BigDecimal base = BigDecimal.valueOf(x);
+        long exp = n;
+        boolean negative = exp < 0;
+        if(negative){
+            exp = -exp;
+        }
+        BigDecimal result = BigDecimal.ONE;
+        while(exp>0){
+            if((exp & 1L)==1L){
+                result = result.multiply(base, mc);
+            }
+            base = base.multiply(base, mc);
+                exp >>=1;
+            }
+            if(negative){
+                result = BigDecimal.ONE.divide(result,mc);
+            }
+            return result.doubleValue();
+        }}
+    
