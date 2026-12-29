@@ -1,0 +1,16 @@
+class Solution {
+    int maxOr = 0, count =0;
+    public int countMaxOrSubsets(int[] nums) {
+  for(int x : nums) maxOr |=x;
+  dfs(nums,0,0);
+  return count;      
+    }
+    void dfs(int[] nums,int i, int curOr){
+        if(i == nums.length){
+            if(curOr == maxOr) count++;
+            return;
+        }
+        dfs(nums, i+1, curOr | nums[i]);
+        dfs(nums,i+1,curOr);
+    }
+}
