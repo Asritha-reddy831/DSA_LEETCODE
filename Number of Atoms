@@ -1,0 +1,27 @@
+class Solution {
+    int i;
+    public String countOfAtoms(String f) {
+       var m = p(f);
+       var s = new StringBuilder();
+       m.forEach((k,v ) -> s.append(k).append(v> 1 ? v : ""));
+       return s.toString(); 
+    }
+    TreeMap<String, Integer> p(String f){
+        var m = new TreeMap<String, Integer>();
+        while(i < f.length() && f.charAt(i) != ')'){
+            if(f.charAt(i++)== '(') p(f).forEach((k,v) -> m.merge(k,v *n(f), Integer::sum));
+            else{
+                int s = i-1;
+                while (i<f.length() && Character.isLowerCase(f.charAt(i))) i++;
+                m.merge(f.substring(s,i),n(f), Integer::sum);
+            }
+        }
+        i++;
+        return m;
+    }
+    int n(String f){
+        int x =0;
+        while(i< f.length() && Character.isDigit(f.charAt(i))) x = x*10 + f.charAt(i++) - 48;
+        return Math.max(x,1);
+    }
+}
