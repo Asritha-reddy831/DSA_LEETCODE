@@ -1,0 +1,14 @@
+class Solution {
+    int i =0;
+    public boolean parseBoolExpr(String s) {
+  char c = s.charAt(i++);
+  if(c == 't' || c == 'f')return c == 't';
+  i++;
+  boolean res = c== '&';
+  while(true){
+    boolean v = parseBoolExpr(s);
+    res = c == '!' ? !v : c == '&' ? res && v:res || v;
+    if (s.charAt(i++) == ')') return res;
+  }      
+    }
+}
