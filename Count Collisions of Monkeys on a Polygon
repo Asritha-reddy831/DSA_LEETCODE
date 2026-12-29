@@ -1,0 +1,19 @@
+class Solution {
+    private static final int MOD = 1_000_000_007;
+
+    public int monkeyMove(int n) {
+        long res = 1;
+        long base = 2;
+        long exp = n;
+
+        while (exp > 0) {
+            if ((exp & 1L) == 1L) {
+                res = (res * base) % MOD;
+            }
+            base = (base * base) % MOD;
+            exp >>= 1;
+        }
+
+        return (int) ((res - 2 + MOD) % MOD);
+    }
+}
